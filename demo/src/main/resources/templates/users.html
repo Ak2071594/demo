@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Management</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #f7f9fc;
+            margin: 40px;
+        }
+        h2 {
+            color: #2c3e50;
+        }
+        form {
+            margin-bottom: 20px;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            width: 350px;
+        }
+        input[type="text"] {
+            width: 90%;
+            padding: 8px;
+            margin-right: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 8px 16px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .message {
+            color: #27ae60;
+            font-weight: 600;
+        }
+        .error {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px 15px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f6f9;
+        }
+    </style>
+
+    <script>
+        function validateForm() {
+            let name = document.getElementById("name").value.trim();
+            if (name === "") {
+                alert("Please enter a user name!");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+<body>
+<h2>Add User</h2>
+<form th:action="@{/addUser}" method="post" onsubmit="return validateForm()">
+    <input type="text" id="name" name="name" placeholder="Enter user name" />
+    <button type="submit">Add User</button>
+</form>
+
+<p th:if="${message}" th:text="${message}"
+   th:classappend="${message.contains('Error')} ? 'error' : 'message'"></p>
+
+<h2>All Users</h2>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>User Name</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="user : ${users}">
+        <td th:text="${user.id}"></td>
+        <td th:text="${user.name}"></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(users)}">
+        <td colspan="2" style="text-align:center; color:#888;">No users found</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
